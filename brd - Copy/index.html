@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLIGHT: BIRTHDAY-001</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+</head>
+<body>
+
+  <!-- Important: autoplay requires user click (we start it on button click) -->
+  <audio id="birthday-audio" src="song/Happy_birthday_to_you_MIDI(chosic.com).mp3" preload="auto"></audio>
+
+  <!-- Screen 1 -->
+  <section id="system-interface" class="screen active" aria-label="System Interface">
+    <div class="center-content">
+      <h1>SYSTEM READY</h1>
+      <h2>FLIGHT: BIRTHDAY-001</h2>
+      <h3>CAPTAIN: MY PILOT OSAMAH</h3>
+      <button id="initiate-btn" class="btn">INITIATE CELEBRATION ✈️</button>
+      <p class="hint">PRESS TO START</p>
+    </div>
+  </section>
+
+  <!-- Screen 2 -->
+  <section id="celebration-screen" class="screen" aria-label="Celebration">
+    <div class="birthday-scene">
+
+      <div id="sky-layer" class="sky-layer" aria-hidden="true"></div>
+
+      <pre id="ascii-plane" aria-hidden="true">
+                                                                                                                                     @@@@@@@@@                                                                                                                                                                                                                      
+                                                                                                                                    @%......%@@                                                                                                                                                                                                                    
+                                                                                                                                    @@+.......@@                                                                                                                                                                                                                   
+                                                                                                                                     @@........@@                                                                                                                                                                                                                  
+                                                                                                                                      @@........@@@                                                                                                                                                                                                                
+                                                                                                                                      @@@........@@@                                                                                                                                                                                                               
+                                                                                                                                       @#:........%@                                                                                                                                                                                                               
+                                                                                                                                        @*.........@@@@@@                                                                                                                                                                                                          
+                                                                                                                                        @@..........@@=*@@@                                                                                                                                                                                                        
+                                                                                                                                         @=..............:@@                                                   @@@@@@@@                                                                                                                                            
+                                                                                                                                        @@@...............@@                                               @@@@@...@@@@                                                                                                                                          
+                                                                                                                                       @@..:-........=.@@                                           @@@@@.........@#@                                                                                                                                          
+                                                                                                                                   @@@@@@:.............:..:+%@@@@@@@@@@                         @@@@@+.............%@                                                                                                                                            
+                                                                                                                              @@@@@@#............+@-................:@@@@@@@@@@@            @@@@@#............=...%@@@                                                                                                                                             
+                                                                                                                           @@@%:..................::-........................:+#@@@@@@@@@@@@*...............:..:%@@                                                                                                                                                
+                                                                                                                           @@@@%-....:-++:-#@@@@@@@.....................................@+..............:...=@@                                                                                                                                                  
+                                                                                                                                @@@@@@@@@@        @@%...........................................:%%-..=:...@-.@@                                                                                                                                                   
+                                                                                                                                                    @@%................:..................................:+-%@@@@@@@                                                                                                                                              
+                                                                                                                                                      @@@:...............--......=................................:@@@@@                                                                                                                                           
+                                                                                                                                                        @@@@............-=..............-..............................*@@@                                                                                                                                        
+                                                                                                                                                           @@@@+:...........................:...=.........................@@@@                                                                                                                                     
+                                                                                                                                                            @@@@@................:.....+@-..................................%@@@                                                                                                                                   
+                                                                                                                                                      @@@@@#..........................-@@-.........:.................+.:+:....@@@@                                                                                                                                 
+                                                                                                                                                  @@@@@........................:...#@=.................................:==*=:...#@@                                                                                                                                
+                                                                                                                                            @@@@@%-.......................-...#*-@@@@@@@@@=........-....-.....................:...@@                                                                                                                               
+                                                                                                                                        @@@@@:...........................-*....-@@@@@    @@@@@@#:.......:....................:.....@@                                                                                                                              
+                                                                                                                                    @@@@@....................:....%............@@.:@@          @@@@@@@%:.....................:....-@@                                                                                                                              
+                                                                                                                               @@@@@-......................:#@@@@@@#..........*:@:.@@                @@@@@@@@#...............:..-@@@                                                                                                                               
+                                                                                                                              @@@...................:+%@@@@@@     @@@@#+......@@*.%@@                       @@@@@@@@@@@@@@@@@@@@@@                                                                                                                                 
+                                                                                                                              @@@@@@:.:-...:=..:@@@@@@                @@@@@.@%#-@@@                                                                                                                                                                              
+                                                                                                                                  @@@@@@#::%@@@@@                         @@@@@@@@@                                                                                                                                                                                
+                                                                                                                                   
+
+      </pre>
+
+      <div id="heart-trail" aria-hidden="true"></div>
+
+      <div id="cake-container" aria-label="Cake">
+        <div class="cake-top">
+          <div class="candles" id="candles">
+            <span class="candle"><i class="flame"></i></span>
+            <span class="candle"><i class="flame"></i></span>
+            <span class="candle"><i class="flame"></i></span>
+          </div>
+        </div>
+        <div class="cake-base"></div>
+        <div class="cake-shadow"></div>
+      </div>
+
+    </div>
+
+    <button id="blow-btn" class="btn" style="display:none;">BLOW THE CANDLES</button>
+  </section>
+
+  <!-- Screen 3 -->
+  <section id="message-screen" class="screen" aria-label="Message">
+    <div id="digital-hearts-container" aria-hidden="true"></div>
+
+    <div class="message-box">
+      <h2>Happy birthday, love.</h2>
+
+      <p>I really don’t know how to explain what you became to me…
+        but I know one thing for sure: you reached a place in my heart no one ever touched.</p>
+
+      <p>I’m grateful God sent you in this exact moment of my life.
+        Grateful for the peace you give me,
+        for the way you talk to me,
+        for the way you make everything lighter…
+        for how close you feel, even when you’re far.</p>
+
+      <p>You don’t know how much your voice changed my days,
+        or how your presence calms parts of me I never knew needed calming.</p>
+
+      <p>I don’t need big words…
+        just thank you
+        for being the person you are,
+        for opening your heart for me,
+        for trusting me,
+        for letting me see the softest parts of you.</p>
+
+      <p>I wish this year brings you the same comfort you brought into my life…
+        and I hope I stay a good part of your days the way you became a beautiful part of mine.</p>
+
+      <h3>Happy birthday, my safe place.<br>You deserve everything good and more. ✈️💙</h3>
+    </div>
+    <div id="plane-wrapper">
+  <pre id="ascii-plane">...</pre>
+</div>
+
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>

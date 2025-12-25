@@ -1,0 +1,426 @@
+:root{
+  --bg-dark:#0b1626;
+  --panel:#0f1c2c;
+  --text-primary:#00ffc8;
+  --text-secondary:#0099ff;
+  --love-neon:#ff6699;
+
+  --glow: 0 0 6px rgba(0,255,200,.55), 0 0 18px rgba(0,255,200,.25);
+  --glow2: 0 0 6px rgba(0,153,255,.55), 0 0 18px rgba(0,153,255,.25);
+}
+
+*{ box-sizing:border-box; }
+
+html,body{
+  width:100%;
+  height:100%;
+  margin:0;
+  background:radial-gradient(1200px 600px at 50% 10%, rgba(0,255,200,.08), transparent 55%),
+  			 radial-gradient(900px 500px at 20% 30%, rgba(0,153,255,.08), transparent 60%),
+  			 var(--bg-dark);
+  color:var(--text-primary);
+  overflow:hidden;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  opacity:0;
+  pointer-events:none;
+  transition: opacity .6s ease;
+}
+
+.screen.active{
+  opacity:1;
+  pointer-events:auto;
+}
+
+h1,h2,h3,p,button,pre{
+  text-shadow: var(--glow);
+}
+
+.center-content{
+  padding:24px;
+  width:min(900px, 92vw);
+}
+
+.center-content h1{
+  font-size: clamp(2rem, 7vw, 5rem);
+  letter-spacing:.28em;
+  margin:0 0 .35em 0;
+}
+
+.center-content h2{
+  margin:0 0 .55em 0;
+  color:var(--text-secondary);
+  text-shadow: var(--glow2);
+  font-size: clamp(1.1rem, 3.8vw, 2.6rem);
+}
+
+.center-content h3{
+  margin:0 0 1.1em 0;
+  font-size: clamp(1rem, 3vw, 2.1rem);
+}
+
+.hint{
+  opacity:.7;
+  margin:18px 0 0;
+  letter-spacing:.18em;
+  font-size: .9rem;
+}
+
+.btn{
+  background:transparent;
+  border:2px solid var(--text-primary);
+  color:var(--text-primary);
+  padding: 12px 26px;
+  font-size: clamp(1rem, 2.8vw, 1.6rem);
+  cursor:pointer;
+  letter-spacing:.12em;
+  box-shadow: 0 0 14px rgba(0,255,200,.45);
+  border-radius: 10px;
+  transition: transform .15s ease, background .25s ease, color .25s ease, box-shadow .25s ease;
+}
+
+.btn:hover{
+  background: var(--text-primary);
+  color: var(--bg-dark);
+  box-shadow: 0 0 22px rgba(0,255,200,.65);
+  transform: translateY(-1px);
+}
+
+#celebration-screen{
+  padding: 18px;
+  /* إضافة لتوسيط الكعكة و الزر على الجوال */
+  justify-content: flex-start;
+}
+
+.birthday-scene{
+  position:relative;
+  /* تم تعديل العرض والطول لضمان التجاوب على جميع الأحجام */
+  width: 96vw; /* استخدام 96% من عرض الشاشة */
+  height: clamp(380px, 72vh, 620px); /* ارتفاع يتراوح بين 380px و 620px (72% من طول الشاشة) */
+  
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  border: 1px solid rgba(0,255,200,.18);
+  background: linear-gradient(180deg, rgba(15,28,44,.35), rgba(15,28,44,.18));
+  box-shadow: 0 0 28px rgba(0,255,200,.08);
+  border-radius: 18px;
+  overflow:hidden;
+  /* هام لضمان عمل الطائرة بشكل صحيح بالنسبة لـ heartTrail */
+  margin-top: 0;
+}
+
+/* subtle scanlines */
+.birthday-scene::before{
+  content:"";
+  position:absolute; inset:0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,.035),
+    rgba(255,255,255,.035) 1px,
+    transparent 1px,
+    transparent 7px
+  );
+  opacity:.22;
+  pointer-events:none;
+}
+
+.sky-layer{
+  position:absolute; inset:0;
+  background:
+    radial-gradient(2px 2px at 20% 20%, rgba(0,255,200,.35), transparent 60%),
+    radial-gradient(2px 2px at 70% 30%, rgba(0,153,255,.35), transparent 60%),
+    radial-gradient(1.5px 1.5px at 45% 60%, rgba(255,102,153,.28), transparent 60%);
+  opacity:.6;
+}
+
+/* Plane */
+#ascii-plane{
+  position:absolute;
+  left: -5%;
+  top: 10%;
+  /* تم استخدام وحدة نسبية (vw) للحجم للحفاظ على التناسق */
+  font-size: clamp(3px, 0.4vw, 4px); /* تم تعديل هذا ليصغر حجم الطائرة على الشاشات الصغيرة */
+  line-height: 1;
+  white-space: pre;
+  z-index: 20;
+  opacity:0;
+  filter: drop-shadow(0 0 10px rgba(0,255,200,.25));
+}
+
+#heart-trail{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index: 9;
+}
+
+.smoke-dot{
+  position:absolute;
+  font-size: 14px;
+  opacity:.9;
+  transform: translate(-50%, -50%);
+  color: var(--love-neon);
+  text-shadow: 0 0 10px rgba(255,102,153,.45);
+  will-change: transform, opacity;
+}
+
+/* Cake */
+#cake-container{
+  position:absolute;
+  /* تعديل ليتم وضع الكعكة في الربع الأيمن السفلي (مناسب للكمبيوتر) */
+  right: 12%; 
+  left: auto; /* إلغاء خاصية left الثابتة */
+  bottom: 10%;
+  transform: translateX(50%); /* تعديل التوسيط بالنسبة لـ right */
+  width: clamp(160px, 22vw, 240px);
+  z-index: 6;
+}
+
+.cake-base{
+  width: 50%;
+  height: clamp(90px, 10vh, 120px);
+  background: linear-gradient(180deg, rgba(0,153,255,.85), rgba(0,153,255,.35));
+  border: 1px solid rgba(0,255,200,.20);
+  border-radius: 14px;
+  box-shadow: 0 0 16px rgba(0,153,255,.22);
+}
+
+.cake-top{
+  position:absolute;
+  left:26%;
+  transform: translateX(-50%);
+  top: -36px;
+  width: 50%;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(0,255,200,.18);
+  background: linear-gradient(180deg, rgba(0,255,200,.22), rgba(0,255,200,.08));
+  box-shadow: 0 0 14px rgba(0,255,200,.10);
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding-bottom: 6px;
+}
+
+.cake-shadow{
+  margin: 10px auto 0;
+  width: 70%;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.35);
+  filter: blur(2px);
+  opacity:.65;
+}
+
+/* Candles */
+.candles{
+  display:flex;
+  gap: 14px;
+}
+
+.candle{
+  width: 10px;
+  height: 22px;
+  border-radius: 4px;
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 0 8px rgba(255,255,255,.12);
+  position:relative;
+  border: 1px solid rgba(0,0,0,.15);
+}
+
+.flame{
+  position:absolute;
+  top: -15px;
+  left: 50%;
+  width: 10px;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50% 50% 50% 50%;
+  background: radial-gradient(circle at 30% 30%, #fff, #ffd36a 35%, #ff7b2f 70%, rgba(255,123,47,.2) 100%);
+  box-shadow: 0 0 10px rgba(255,211,106,.55), 0 0 18px rgba(255,123,47,.35);
+  animation: flicker .18s infinite alternate;
+}
+
+@keyframes flicker{
+  from { transform: translateX(-50%) translateY(0) scale(1); opacity: .95; }
+  to   { transform: translateX(-50%) translateY(-1px) scale(1.05); opacity: 1; }
+}
+
+/* blown state */
+.blown .flame{
+  opacity:0;
+  transform: translateX(-50%) translateY(6px) scale(.6);
+  animation:none;
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+/* Blow button position */
+#blow-btn{
+  margin-top: 18px;
+}
+
+/* Message screen */
+#message-screen{
+  overflow:auto;
+  padding: 24px 0;
+}
+
+.message-box{
+
+  margin: 24px auto 40px;
+  padding: 26px 22px;
+  border-radius: 18px;
+  background: rgba(15,28,44,.72);
+  border: 1px solid rgba(255,102,153,.35);
+  box-shadow: 0 0 22px rgba(255,102,153,.18);
+  color: rgba(255,102,153, .95);
+  text-shadow: 0 0 10px rgba(255,102,153,.14);
+  text-align: left;
+}
+.message-box {
+  width: 92%;
+  max-width: 720px;
+  padding: 26px;
+}
+@media (max-width: 480px) {
+  .message-box {
+    text-align: start;
+  }
+}
+
+@media (max-width: 480px) {
+  .message-box {
+    width: 88%;
+    padding: 16px 14px;
+    margin: 16px auto;
+    box-shadow: 0 0 14px rgba(255,102,153,.15);
+  }
+}
+
+.message-box h2{
+  text-align:center;
+  margin: 0 0 14px;
+  font-size: clamp(1.4rem, 4.5vw, 2.4rem);
+}
+
+.message-box p{
+  margin: 0 0 14px;
+  line-height: 1.8;
+  font-size: clamp(.95rem, 2.7vw, 1.1rem);
+}
+
+.message-box h3{
+  text-align:center;
+  margin: 18px 0 0;
+  color: var(--text-secondary);
+  text-shadow: var(--glow2);
+}
+
+/* Digital hearts background */
+#digital-hearts-container{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+
+.digital-heart{
+  position:absolute;
+  color: var(--love-neon);
+  opacity:0;
+  animation: floatUp 14s linear infinite;
+  text-shadow: 0 0 12px rgba(255,102,153,.2);
+}
+
+@keyframes floatUp{
+  0%   { transform: translateY(110vh) translateX(0); opacity:0; }
+  10%  { opacity:.65; }
+  90%  { opacity:.65; }
+  100% { transform: translateY(-15vh) translateX(60px); opacity:0; }
+}
+
+/* ---------------------------------------------------- */
+/* 📱 التعديلات الخاصة بالجوال (Media Queries) 📱 */
+/* ---------------------------------------------------- */
+
+/* التعديلات لشاشات عرض أصغر من 650 بكسل (الأجهزة اللوحية الصغيرة والجوالات الكبيرة) */
+@media (max-width: 650px){
+    /* تصغير حجم الطائرة أكثر لضمان عدم خروجها من المشهد أثناء التحليق */
+    #ascii-plane{ 
+        font-size: 0.5vw;
+    }
+    
+    /* توسيط الكعكة في الأسفل لضمان ظهورها بشكل جيد على الجوال */
+    #cake-container{ 
+        right: 50%; /* بدلاً من الـ 80% على الكمبيوتر */
+        left: auto;
+        bottom: 5%;
+        transform: translateX(50%);
+        width: clamp(140px, 30vw, 200px); /* تقليل الحد الأقصى للعرض */
+    }
+}
+
+
+/* التعديلات لشاشات عرض أصغر من 480 بكسل (معظم الهواتف المحمولة) */
+@media (max-width: 480px) {
+    /* تصغير حجم الطائرة أكثر قليلاً */
+    #ascii-plane{ 
+        font-size: clamp(0.2rem, 0.9vw, 0.4rem); 
+    }
+    
+    /* رفع مكان الكعكة قليلاً لترك مساحة لزر الإطفاء */
+    #cake-container{ 
+        bottom: 8%; 
+    }
+
+    /* تعديل هام: يجب إزالة خاصية left و bottom من #ascii-plane 
+       حتى لا تتعارض مع حركة الـ JavaScript أثناء التحليق، 
+       لكن بما أننا نريد الحفاظ على الكود كما هو، سنستخدم !important
+       لتجاوز الخاصية الموجودة في @media (max-width: 520px) القديمة
+    */
+    
+    /* ملاحظة: التعديل الذي كان موجوداً هنا (بالأسفل) تم إزالته
+       لأن تعديل #cake-container في @media (max-width: 650px) كان كافياً.
+    */
+    /* تم حذف: 
+    #cake-container{ left: 52%; bottom: 9%; } 
+    #ascii-plane{ font-size: .58rem; } 
+    لكن تم تعديلها لأعلى في 650px
+    */
+
+}
+
+/* لا نحتاج لـ #plane-wrapper بما أنه غير موجود في الـ HTML الأصلي 
+   لقد قمت بحذفه من الكود، ولكن بما أنك طلب مني عدم التغيير في الـ HTML، 
+   فسأترك الخاصية الموجودة في الـ CSS الأصلية لكن لن يكون لها تأثير كبير
+   بسبب تعديلات الطائرة أعلاه.
+*/
+#plane-wrapper {
+  position: absolute;
+  left: 0;
+  top: 20%;
+  transform-origin: left center;
+}
+
+/* Desktop */
+#plane-wrapper {
+  transform: scale(1);
+}
+
+/* Mobile (تم الحفاظ عليها، لكن تأثيرها محدود) */
+@media (max-width: 480px) {
+  #plane-wrapper {
+    transform: scale(0.55); /* ← هذا اللي فعليًا يصغّر الطائرة */
+    top: 24%;
+  }
+}
